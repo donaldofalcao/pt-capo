@@ -53,4 +53,7 @@ def search_lemma():
 
 @pt_capo.route('/sw.js')
 def service_worker():
-    return app.send_static_file('sw.js'), 200, {'Content-Type': 'application/javascript'}
+    response = pt_capo.send_static_file('sw.js')
+    response.headers['Content-Type'] = 'application/javascript'
+    response.headers['Service-Worker-Allowed'] = '/'
+    return response
