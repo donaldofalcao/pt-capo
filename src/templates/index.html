@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#702963">
     <title>Canivete da Poesia (CaPo)</title>
     <link rel="icon" href="{{ url_for('static', filename='img/logo.ico') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo.png') }}">
 </head>
 <body>
 
@@ -24,14 +26,14 @@
     <nav class="module-nav">
         <a href="#mod-rhymer" class="nav-btn">01. Dicionário de Rimas</a>
         <a href="#mod-syllable" class="nav-btn">02. Divisor Silábico</a>
-        <a href="#mod-lemma" class="nav-btn">03. Lematizador</a>
-        <a href="#mod-scansion" class="nav-btn">04. Escansão Métrica</a>
+        <a href="#mod-scansion" class="nav-btn">03. Escansão Métrica</a>
+        <a href="#mod-lemma" class="nav-btn">04. Lematizador</a>
     </nav>
 
     <section id="mod-rhymer" class="module-card">
         <h2>Dicionário de Rimas</h2>
         <label for="rhyme-form">Pesquisar rimas por terminação ou categoria gramatical:</label>
-        <input type="text" id="rhyme-form" placeholder="Pesquisar em todo o léxico por terminação (ex.: mente)...">
+        <input type="text" id="rhyme-form" placeholder="Pesquisar em todo o léxico por terminação (ex.: mente)..." autocapitalize="none" autocorrect="off" spellcheck="false">
         
         <div class="split-row">
             <select id="rhyme-cgram">
@@ -55,55 +57,72 @@
                 <option value="prep">prep - preposição</option>
                 <option value="v">v - verbo</option>
             </select>
-            <input type="text" id="rhyme-filter" placeholder="Selecione primeiro uma categoria..." disabled>
+            <input type="text" id="rhyme-filter" placeholder="Selecione primeiro uma categoria..." autocapitalize="none" autocorrect="off" spellcheck="false" disabled>
         </div>
 
         <textarea id="rhyme-output" readonly></textarea>
+        <div class="rhyme-actions">
+            <button type="button" id="copy-rhymes-btn" onclick="copyRhymes()">Copiar Rimas</button>
+            <span id="rhyme-count" class="rhyme-count"></span>
+        </div>
     </section>
 
     <section id="mod-syllable" class="module-card">
         <h2>Divisor Silábico</h2>
         <label for="syllable-input">Introduza uma palavra (ex.: "pneumoultramicroscopicossilicovulcanoconiótico"):</label>
-        <input type="text" id="syllable-input" maxlength="50" placeholder="Apenas letras, acentos e hífenes são permitidos.">
+        <div class="input-action-row">
+            <input type="text" id="syllable-input" maxlength="50" placeholder="Escreva uma palavra..." autocapitalize="none" autocorrect="off" spellcheck="false">
+            <button type="button" id="syllable-btn" class="primary-btn">Dividir</button>
+        </div>
         <div id="syllable-output" class="syllable-box"></div>
         <button type="button" id="copy-btn" onclick="copySyllables()">Copiar Resultado</button>
     </section>
 
-	<section id="mod-scansion" class="module-card">
-		<h2>Escansão Métrica</h2>
-		<label for="scansion-input">Introduza um verso (ex.: "As armas e os barões assinalados"):</label>
-		<input type="text" id="scansion-input" maxlength="200" placeholder="Escreva um verso e prima Enter...">
-		<div id="scansion-output" class="syllable-box"></div>
-		<div id="scansion-meta" style="font-weight: bold; color: #702963; margin-bottom: 10px;"></div>
-	</section>
-
+    <section id="mod-scansion" class="module-card">
+        <h2>Escansão Métrica</h2>
+        <label for="scansion-input">Introduza um verso (ex.: "As armas e os barões assinalados"):</label>
+        <div class="input-action-row">
+            <input type="text" id="scansion-input" maxlength="200" placeholder="Escreva um verso..." autocapitalize="none" autocorrect="off">
+            <button type="button" id="scansion-btn" class="primary-btn">Analisar</button>
+        </div>
+        <div id="scansion-output" class="syllable-box"></div>
+        <div id="scansion-meta" class="scansion-meta"></div>
+        <div id="scansion-hint" class="hint-text" style="display: none;">Toque nas sílabas com vogais adjacentes para fundir ou desfazer sinalefas.</div>
+    </section>
 
     <section id="mod-lemma" class="module-card">
         <h2>Lematizador</h2>
         <label for="lemma-input">Introduza uma forma lexical portuguesa:</label>
-        <input type="text" id="lemma-input" placeholder="ex.: corri">
-        <table>
-            <thead>
-                <tr>
-                    <th>Forma</th>
-                    <th>Lema</th>
-                    <th>Categoria (CGRAM)</th>
-                </tr>
-            </thead>
-            <tbody id="lemma-tbody">
-                <tr>
-                    <td class="lemma-result">-</td>
-                    <td class="lemma-result">-</td>
-                    <td class="lemma-result">-</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="input-action-row">
+            <input type="text" id="lemma-input" placeholder="ex.: corri" autocapitalize="none" autocorrect="off" spellcheck="false">
+            <button type="button" id="lemma-btn" class="primary-btn">Pesquisar</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Forma</th>
+                        <th>Lema</th>
+                        <th>Categoria (CGRAM)</th>
+                    </tr>
+                </thead>
+                <tbody id="lemma-tbody">
+                    <tr>
+                        <td class="lemma-result">-</td>
+                        <td class="lemma-result">-</td>
+                        <td class="lemma-result">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
     <footer class="footer">
-        <a href="https://github.com/donaldofalcao/pt-capo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
     </footer>
 </div>
+
+<button type="button" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑ Topo</button>
 
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>

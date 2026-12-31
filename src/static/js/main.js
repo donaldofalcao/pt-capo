@@ -3,13 +3,21 @@ const rhymeSelect = document.getElementById('rhyme-cgram');
 const rhymeFilter = document.getElementById('rhyme-filter');
 const rhymeForm = document.getElementById('rhyme-form');
 const outputBox = document.getElementById('rhyme-output');
+const rhymeCount = document.getElementById('rhyme-count');
+
+function updateRhymeOutput(list) {
+    outputBox.value = list.join('\n');
+    if (rhymeCount) {
+        rhymeCount.textContent = list.length > 0 ? `${list.length} resultado(s)` : '';
+    }
+}
 
 function filterRightInput() {
     if (rhymeSelect.value === '') return;
 
     const filterRhyme = rhymeFilter.value.trim().toLowerCase();
     if (!filterRhyme) {
-        outputBox.value = currentResults.join('\n');
+        updateRhymeOutput(currentResults);
         return;
     }
 
@@ -17,7 +25,7 @@ function filterRightInput() {
         const wordOnly = item.split(' (')[0].toLowerCase();
         return wordOnly.endsWith(filterRhyme);
     });
-    outputBox.value = filtered.join('\n');
+    updateRhymeOutput(filtered);
 }
 
 rhymeSelect.addEventListener('change', async function() {
@@ -28,7 +36,7 @@ rhymeSelect.addEventListener('change', async function() {
 
     if (cgram === '') {
         currentResults = [];
-        outputBox.value = '';
+        updateRhymeOutput([]);
         rhymeFilter.disabled = true;
         rhymeFilter.placeholder = 'Selecione primeiro uma categoria...';
         return;
@@ -44,7 +52,7 @@ rhymeSelect.addEventListener('change', async function() {
     });
     const data = await res.json();
     currentResults = data.rhymes;
-    outputBox.value = currentResults.join('\n');
+    updateRhymeOutput(currentResults);
 });
 
 let rhymeAbortController = null;
@@ -63,7 +71,7 @@ rhymeForm.addEventListener('input', async function() {
 
     if (form.trim().length < 2) {
         currentResults = [];
-        outputBox.value = '';
+        updateRhymeOutput([]);
         return;
     }
 
@@ -77,7 +85,7 @@ rhymeForm.addEventListener('input', async function() {
         });
         const data = await res.json();
         currentResults = data.rhymes;
-        outputBox.value = currentResults.join('\n');
+        updateRhymeOutput(currentResults);
     } catch (err) {
         if (err.name !== 'AbortError') console.error(err);
     }
@@ -85,22 +93,38 @@ rhymeForm.addEventListener('input', async function() {
 
 rhymeFilter.addEventListener('input', filterRightInput);
 
+function copyRhymes() {
+    if (!outputBox.value.trim()) return;
+    navigator.clipboard.writeText(outputBox.value);
+
+    const btn = document.getElementById('copy-rhymes-btn');
+    btn.textContent = 'Copiado!';
+    setTimeout(() => {
+        btn.textContent = 'Copiar Rimas';
+    }, 1500);
+}
+
 const sylInput = document.getElementById('syllable-input');
+const sylBtn = document.getElementById('syllable-btn');
+
 sylInput.addEventListener('input', function() {
     this.value = this.value.replace(/[^a-zA-ZáéíóúâêîôûãõàèüäëïöçÁÉÍÓÚÂÊÎÔÛÃÕÀÈÜÄËÏÖÇ-]/g, '');
 });
 
-sylInput.addEventListener('keypress', async function(e) {
-    if (e.key === 'Enter') {
-        const word = this.value;
-        const outputDiv = document.getElementById('syllable-output');
-        outputDiv.innerHTML = '';
+async function handleSyllableSplit() {
+    const word = sylInput.value.trim();
+    const outputDiv = document.getElementById('syllable-output');
+    outputDiv.innerHTML = '';
 
-        if (!word.trim()) {
-            alert('O campo está vazio. Por favor, introduza uma palavra.');
-            return;
-        }
+    if (!word) {
+        alert('O campo está vazio. Por favor, introduza uma palavra.');
+        return;
+    }
 
+    sylBtn.disabled = true;
+    sylBtn.textContent = 'A dividir...';
+
+    try {
         const res = await fetch('/api/syllables', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
@@ -120,7 +144,19 @@ sylInput.addEventListener('keypress', async function(e) {
             span.dataset.tonic = syl.tonic;
             outputDiv.appendChild(span);
         });
-        this.value = '';
+        sylInput.value = '';
+        sylInput.blur();
+    } finally {
+        sylBtn.disabled = false;
+        sylBtn.textContent = 'Dividir';
+    }
+}
+
+sylBtn.addEventListener('click', handleSyllableSplit);
+sylInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSyllableSplit();
     }
 });
 
@@ -235,33 +271,59 @@ function renderScansion() {
     }
 }
 
-if (scanInput) {
-    scanInput.addEventListener('keypress', async function(e) {
-        if (e.key === 'Enter') {
-            const verse = this.value.trim();
-            if (!verse) return;
+const scanBtn = document.getElementById('scansion-btn');
+const scanHint = document.getElementById('scansion-hint');
 
-            const res = await fetch('/api/scansion', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({verse: verse})
-            });
-            const data = await res.json();
-            if (data.error) {
-                alert(data.error);
-                return;
-            }
-            currentPoeticSyllables = data.syllables;
-            renderScansion();
+async function handleScansion() {
+    const verse = scanInput.value.trim();
+    if (!verse) return;
+
+    scanBtn.disabled = true;
+    scanBtn.textContent = 'A analisar...';
+
+    try {
+        const res = await fetch('/api/scansion', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({verse: verse})
+        });
+        const data = await res.json();
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+        currentPoeticSyllables = data.syllables;
+        renderScansion();
+        if (scanHint) scanHint.style.display = 'block';
+        scanInput.blur();
+    } finally {
+        scanBtn.disabled = false;
+        scanBtn.textContent = 'Analisar';
+    }
+}
+
+if (scanBtn) scanBtn.addEventListener('click', handleScansion);
+if (scanInput) {
+    scanInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleScansion();
         }
     });
 }
 
-document.getElementById('lemma-input').addEventListener('keypress', async function(e) {
-    if (e.key === 'Enter') {
-        const form = this.value;
-        const tbody = document.getElementById('lemma-tbody');
+const lemmaInput = document.getElementById('lemma-input');
+const lemmaBtn = document.getElementById('lemma-btn');
 
+async function handleLemmaSearch() {
+    const form = lemmaInput.value.trim();
+    if (!form) return;
+
+    const tbody = document.getElementById('lemma-tbody');
+    lemmaBtn.disabled = true;
+    lemmaBtn.textContent = 'A pesquisar...';
+
+    try {
         const res = await fetch('/api/lemma', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
@@ -275,7 +337,7 @@ document.getElementById('lemma-input').addEventListener('keypress', async functi
             data.results.forEach(item => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td class="lemma-result">${data.form || form.trim().toLowerCase()}</td>
+                    <td class="lemma-result">${data.form || form.toLowerCase()}</td>
                     <td class="lemma-result">${item.LEMMA}</td>
                     <td class="lemma-result">${item.CGRAM}</td>
                 `;
@@ -290,5 +352,46 @@ document.getElementById('lemma-input').addEventListener('keypress', async functi
                 </tr>
             `;
         }
+        lemmaInput.blur();
+    } finally {
+        lemmaBtn.disabled = false;
+        lemmaBtn.textContent = 'Pesquisar';
     }
+}
+
+lemmaBtn.addEventListener('click', handleLemmaSearch);
+lemmaInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        handleLemmaSearch();
+    }
+});
+
+const backToTopBtn = document.getElementById('back-to-top');
+if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    }, { passive: true });
+
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (!targetId || !targetId.startsWith('#')) return;
+
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+            e.preventDefault();
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.pushState(null, '', targetId);
+        }
+    });
 });
