@@ -12,6 +12,14 @@ A Portuguese toolkit for poets, lyricists, and writers to find grammatically fil
 
 ---
 
+## Live Demo
+
+Try **Canivete da Poesia (CaPo)** directly in your browser without installing anything:
+
+**[Launch CaPo Web App](https://pt-capo.onrender.com)**
+
+*(Note: Hosted on Render's free tier—if the app hasn't been used recently, the first load may take ~30–50 seconds to wake up).*
+
 ## Features
 
 - **Rhymer (*Dicionário de Rimas*):** Searches rhymes by word ending and filters results by grammatical category (POS), making it easy to avoid weak rhymes and find exact syntactic fits.
