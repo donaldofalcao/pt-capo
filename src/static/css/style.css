@@ -2,6 +2,15 @@ html {
     scroll-behavior: smooth;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 body {
     font-family: 'Consolas', monospace;
     font-size: 14px;
@@ -304,6 +313,19 @@ dialog::backdrop {
 
     input[type="text"], select, textarea {
         font-size: 16px;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    select {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    .syllable-box {
+        flex-wrap: wrap;
+        word-break: break-word;
     }
 
     .module-nav {

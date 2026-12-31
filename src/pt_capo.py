@@ -50,3 +50,7 @@ def search_lemma():
     if results:
         return jsonify({'found': True, 'form': form, 'results': results})
     return jsonify({'found': False, 'form': form})
+
+@pt_capo.route('/sw.js')
+def service_worker():
+    return app.send_static_file('sw.js'), 200, {'Content-Type': 'application/javascript'}
