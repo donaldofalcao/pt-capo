@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canivete da Poesia (CaPo)</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/logo.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- CABEÇALHO -->
+    <header class="top-bar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" width="28" height="28" alt="Logótipo pt-capo">
+            <div>
+                <h1>CaPo</h1>
+                <span>O Canivete da Poesia</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="module-nav">
+        <a href="#mod-rhymer" class="nav-btn">01. Dicionário de Rimas</a>
+        <a href="#mod-syllable" class="nav-btn">02. Divisor Silábico</a>
+        <a href="#mod-lemma" class="nav-btn">03. Lematizador</a>
+        <a href="#mod-scansion" class="nav-btn">04. Escansão Métrica</a>
+    </nav>
+
+    <section id="mod-rhymer" class="module-card">
+        <h2>Dicionário de Rimas</h2>
+        <label for="rhyme-form">Pesquisar rimas por terminação ou categoria gramatical:</label>
+        <input type="text" id="rhyme-form" placeholder="Pesquisar em todo o léxico por terminação (ex.: mente)...">
+        
+        <div class="split-row">
+            <select id="rhyme-cgram">
+                <option value="">-- Selecionar Categoria Gramatical (CGRAM) --</option>
+                <option value="adj">adj - adjetivo</option>
+                <option value="adv">adv - advérbio</option>
+                <option value="art">art - artigo</option>
+                <option value="a_nc">a_nc - adjetivo, nome comum</option>
+                <option value="con">con - conjunção</option>
+                <option value="cp">cp - contração</option>
+                <option value="in">in - interjeição</option>
+                <option value="nc">nc - nome comum</option>
+                <option value="np">np - nome próprio</option>
+                <option value="pdem">pdem - pronome demonstrativo</option>
+                <option value="pind">pind - pronome indefinido</option>
+                <option value="pint">pint - pronome interrogativo</option>
+                <option value="ppes">ppes - pronome pessoal</option>
+                <option value="ppos">ppos - pronome possessivo</option>
+                <option value="pref">pref - prefixo</option>
+                <option value="prel">prel - pronome relativo</option>
+                <option value="prep">prep - preposição</option>
+                <option value="v">v - verbo</option>
+            </select>
+            <input type="text" id="rhyme-filter" placeholder="Selecione primeiro uma categoria..." disabled>
+        </div>
+
+        <textarea id="rhyme-output" readonly></textarea>
+    </section>
+
+    <section id="mod-syllable" class="module-card">
+        <h2>Divisor Silábico</h2>
+        <label for="syllable-input">Introduza uma palavra (ex.: "pneumoultramicroscopicossilicovulcanoconiótico"):</label>
+        <input type="text" id="syllable-input" maxlength="50" placeholder="Apenas letras, acentos e hífenes são permitidos.">
+        <div id="syllable-output" class="syllable-box"></div>
+        <button type="button" id="copy-btn" onclick="copySyllables()">Copiar Resultado</button>
+    </section>
+
+	<section id="mod-scansion" class="module-card">
+		<h2>Escansão Métrica</h2>
+		<label for="scansion-input">Introduza um verso (ex.: "As armas e os barões assinalados"):</label>
+		<input type="text" id="scansion-input" maxlength="200" placeholder="Escreva um verso e prima Enter...">
+		<div id="scansion-output" class="syllable-box"></div>
+		<div id="scansion-meta" style="font-weight: bold; color: #702963; margin-bottom: 10px;"></div>
+	</section>
+
+
+    <section id="mod-lemma" class="module-card">
+        <h2>Lematizador</h2>
+        <label for="lemma-input">Introduza uma forma lexical portuguesa:</label>
+        <input type="text" id="lemma-input" placeholder="ex.: corri">
+        <table>
+            <thead>
+                <tr>
+                    <th>Forma</th>
+                    <th>Lema</th>
+                    <th>Categoria (CGRAM)</th>
+                </tr>
+            </thead>
+            <tbody id="lemma-tbody">
+                <tr>
+                    <td class="lemma-result">-</td>
+                    <td class="lemma-result">-</td>
+                    <td class="lemma-result">-</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <a href="https://github.com/donaldofalcao/pt-capo" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

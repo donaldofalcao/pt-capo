@@ -1,0 +1,3 @@
+aabora	nome feminino
+aacheniano	nome masculino
+aacheniano	adjetivo
