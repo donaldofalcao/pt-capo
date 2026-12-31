@@ -24,6 +24,7 @@ Try **Canivete da Poesia (CaPo)** directly in your browser without installing an
 
 - **Rhymer (*Dicionário de Rimas*):** Searches rhymes by word ending and filters results by grammatical category (POS), making it easy to avoid weak rhymes and find exact syntactic fits.
 - **Syllable Splitter (*Divisor Silábico*):** Breaks Portuguese words into syllables and highlights the stressed (*tonic*) syllable to assist with meter and scansion.
+- **Poetic Scansion (*Escansão Métrica*):** Counts poetic syllables up to the last stressed syllable, detects meter classification, and supports interactive merging or splitting of synaloephas.
 - **Lemma Finder (*Lematizador*):** Resolves inflected forms back to their base lemma and part-of-speech tag, helping explore lexical fields and word variations.
 
 ## Project Structure
@@ -36,7 +37,8 @@ pt-capo/
 │   ├── static/
 │   │   ├── css/
 │   │   ├── img/
-│   │   └── js/
+│   │   ├── js/
+│   │   └── manifest.json
 │   ├── templates/
 │   ├── pt_capo.py
 │   ├── logic.py

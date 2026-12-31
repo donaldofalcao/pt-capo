@@ -1,0 +1,24 @@
+{
+  "name": "Canivete da Poesia (CaPo)",
+  "short_name": "CaPo",
+  "description": "A Portuguese toolkit for poets, lyricists, and writers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f4f9",
+  "theme_color": "#702963",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/static/img/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/img/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
