@@ -38,12 +38,12 @@ rhymeSelect.addEventListener('change', async function() {
         currentResults = [];
         updateRhymeOutput([]);
         rhymeFilter.disabled = true;
-        rhymeFilter.placeholder = 'Selecione primeiro uma categoria...';
+        rhymeFilter.placeholder = 'Filtrar categoria...';
         return;
     }
 
     rhymeFilter.disabled = false;
-    rhymeFilter.placeholder = 'Filtrar categoria por terminação...';
+    rhymeFilter.placeholder = 'Terminação (ex.: ar)...';
 
     const res = await fetch('/api/rhymer', {
         method: 'POST',
@@ -63,7 +63,7 @@ rhymeForm.addEventListener('input', async function() {
     rhymeSelect.value = '';
     rhymeFilter.value = '';
     rhymeFilter.disabled = true;
-    rhymeFilter.placeholder = 'Selecione primeiro uma categoria...';
+    rhymeFilter.placeholder = 'Filtrar categoria...';
 
     if (rhymeAbortController) {
         rhymeAbortController.abort();

@@ -34,11 +34,11 @@
     <section id="mod-rhymer" class="module-card">
         <h2>Dicionário de Rimas</h2>
         <label for="rhyme-form">Pesquisar rimas por terminação ou categoria gramatical:</label>
-        <input type="text" id="rhyme-form" placeholder="Pesquisar em todo o léxico por terminação (ex.: mente)..." autocapitalize="none" autocorrect="off" spellcheck="false">
+        <input type="text" id="rhyme-form" placeholder="Terminação (ex.: mente)..." autocapitalize="none" autocorrect="off" spellcheck="false">
         
         <div class="split-row">
             <select id="rhyme-cgram">
-                <option value="">-- Selecionar Categoria Gramatical (CGRAM) --</option>
+                <option value="">-- Categoria Gramatical --</option>
                 <option value="adj">adj - adjetivo</option>
                 <option value="adv">adv - advérbio</option>
                 <option value="art">art - artigo</option>
@@ -58,7 +58,7 @@
                 <option value="prep">prep - preposição</option>
                 <option value="v">v - verbo</option>
             </select>
-            <input type="text" id="rhyme-filter" placeholder="Selecione primeiro uma categoria..." autocapitalize="none" autocorrect="off" spellcheck="false" disabled>
+            <input type="text" id="rhyme-filter" placeholder="Filtrar categoria..." autocapitalize="none" autocorrect="off" spellcheck="false" disabled>
         </div>
 
         <textarea id="rhyme-output" readonly></textarea>

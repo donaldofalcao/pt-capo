@@ -38,11 +38,13 @@ pt-capo/
 │   │   ├── css/
 │   │   ├── img/
 │   │   ├── js/
-│   │   └── manifest.json
+│   │   ├── manifest.json
+│   │   └── sw.js
 │   ├── templates/
 │   ├── pt_capo.py
 │   ├── logic.py
 │   ├── run.py
+│   ├── scansion_pt.py
 │   └── stress_pt.py
 ├── tools/
 │   └── data_compiler/
