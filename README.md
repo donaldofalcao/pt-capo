@@ -4,6 +4,14 @@
 
 A Portuguese toolkit for poets, lyricists, and writers to find grammatically filtered rhymes, split syllables, identify tonic stress for meter, and lemmatize inflected words.
 
+## Live Demo
+
+Try **Canivete da Poesia (CaPo)** directly in your browser without installing anything:
+
+**[Launch CaPo Web App](https://pt-capo.onrender.com)**
+
+*(Note: Hosted on Render's free tier. If the app hasn't been used recently, the first load may take ~30–50 seconds to wake up).*
+
 ## Preview
 
 <p align="center">
@@ -11,14 +19,6 @@ A Portuguese toolkit for poets, lyricists, and writers to find grammatically fil
 </p>
 
 ---
-
-## Live Demo
-
-Try **Canivete da Poesia (CaPo)** directly in your browser without installing anything:
-
-**[Launch CaPo Web App](https://pt-capo.onrender.com)**
-
-*(Note: Hosted on Render's free tier—if the app hasn't been used recently, the first load may take ~30–50 seconds to wake up).*
 
 ## Features
 
